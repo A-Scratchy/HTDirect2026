@@ -5,9 +5,12 @@ function renderTestimonial(t) {
     <blockquote class="testimonial">
       <p>&ldquo;${t.quote}&rdquo;</p>
       <footer class="testimonial-footer">
-        <strong>${t.organisation}</strong>
-        ${t.organisationSubtitle ? `<span>${t.organisationSubtitle}</span>` : ''}
-        ${t.authorName ? `<span>${t.authorName}</span>` : ''}
+        ${t.imageUrl ? `<img class="testimonial-image" src="${t.imageUrl}?w=192&auto=format" alt="" loading="lazy">` : ''}
+        <div class="testimonial-footer-text">
+          <strong>${t.organisation}</strong>
+          ${t.organisationSubtitle ? `<span>${t.organisationSubtitle}</span>` : ''}
+          ${t.authorName ? `<span>${t.authorName}</span>` : ''}
+        </div>
       </footer>
     </blockquote>
   `
@@ -19,8 +22,9 @@ async function loadTestimonials() {
 
   try {
     const testimonials = await sanityFetch(
-      `*[_type == "testimonial" && showOnWebsite == true] | order(order asc) {
-        _id, quote, organisation, organisationSubtitle, authorName
+      `*[_type == "testimonial" && showOnWebsite == true] | order(order asc, _createdAt asc) {
+        _id, quote, organisation, organisationSubtitle, authorName,
+        "imageUrl": image.asset->url
       }`
     )
 

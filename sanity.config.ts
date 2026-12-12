@@ -12,9 +12,12 @@ import {siteSettings} from './schemaTypes/siteSettings'
 const pages = [homePage, coursesPage, eventsPage, siteSettings]
 const SINGLETONS: string[] = pages.map((page) => page.name)
 
-const pageItem = (S: StructureBuilder, page: (typeof pages)[number]) =>
+type Page = (typeof pages)[number]
+
+// The page's editable text document
+const pageText = (S: StructureBuilder, page: Page, title: string) =>
   S.listItem()
-    .title(page.title ?? page.name)
+    .title(title)
     .icon(page.icon)
     .id(page.name)
     .child(
@@ -24,16 +27,34 @@ const pageItem = (S: StructureBuilder, page: (typeof pages)[number]) =>
         .title(page.title ?? page.name),
     )
 
+// A page with only its own text
+const simplePage = (S: StructureBuilder, page: Page) =>
+  pageText(S, page, page.title ?? page.name)
+
+// A page that also owns a list (e.g. Courses Page -> page text + all courses)
+const pageWithList = (S: StructureBuilder, page: Page, listType: string, listTitle: string) =>
+  S.listItem()
+    .title(page.title ?? page.name)
+    .icon(page.icon)
+    .id(`${page.name}-group`)
+    .child(
+      S.list()
+        .title(page.title ?? page.name)
+        .items([
+          pageText(S, page, 'Page text'),
+          S.divider(),
+          S.documentTypeListItem(listType).title(listTitle),
+        ]),
+    )
+
 const structure: StructureResolver = (S) =>
   S.list()
     .title('Website Content')
     .items([
-      S.divider().title('Edit the text on each page'),
-      ...pages.map((page) => pageItem(S, page)),
-      S.divider().title('Add, edit or remove'),
-      S.documentTypeListItem('course').title('Courses'),
-      S.documentTypeListItem('event').title('Events'),
-      S.documentTypeListItem('testimonial').title('Testimonials'),
+      pageWithList(S, homePage, 'testimonial', 'Testimonials'),
+      pageWithList(S, coursesPage, 'course', 'All courses'),
+      pageWithList(S, eventsPage, 'event', 'All events'),
+      simplePage(S, siteSettings),
     ])
 
 export default defineConfig({

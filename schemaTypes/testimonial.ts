@@ -34,10 +34,18 @@ export const testimonial = defineType({
       description: 'Optional — leave blank if not attributing to a specific person',
     }),
     defineField({
+      name: 'image',
+      title: 'Image',
+      type: 'image',
+      description:
+        "Optional. A logo or photo for this client, shown next to their name. Leave empty if you don't have one.",
+    }),
+    defineField({
       name: 'order',
       title: 'Display Order',
       type: 'number',
-      description: 'Lower numbers appear first',
+      description:
+        'Controls the order on the website, and in this list. 1 appears first, then 2, and so on. New testimonials start at 99 (last).',
       initialValue: 99,
     }),
     defineField({
@@ -47,15 +55,28 @@ export const testimonial = defineType({
       initialValue: true,
     }),
   ],
+  // The first ordering is the default for the list in Studio: same order as the website
+  orderings: [
+    {
+      title: 'Website order',
+      name: 'websiteOrder',
+      by: [
+        {field: 'order', direction: 'asc'},
+        {field: '_createdAt', direction: 'asc'},
+      ],
+    },
+  ],
   preview: {
     select: {
       title: 'organisation',
       subtitle: 'quote',
+      media: 'image',
     },
-    prepare({title, subtitle}) {
+    prepare({title, subtitle, media}) {
       return {
         title,
         subtitle: subtitle?.slice(0, 80) + (subtitle?.length > 80 ? '…' : ''),
+        media,
       }
     },
   },

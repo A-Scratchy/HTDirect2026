@@ -71,7 +71,8 @@ export const course = defineType({
       title: 'Available Dates',
       type: 'array',
       of: [defineArrayMember({type: 'date'})],
-      description: 'Add upcoming course dates — these show on the website automatically',
+      description:
+        'Optional. Only add dates if you want them shown on the course. Dates that have passed are hidden automatically, so there is nothing to tidy up. Leave empty to show no dates.',
     }),
     defineField({
       name: 'status',

@@ -1,12 +1,35 @@
 // Depends on sanity.js (sanityFetch, formatDate) and settings.js (getSiteContent)
 
+const MAX_DATES_SHOWN = 4
+
+// Dates are stored as YYYY-MM-DD, so plain string comparison sorts and filters correctly.
+function todayIso() {
+  const now = new Date()
+  const pad = (n) => String(n).padStart(2, '0')
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`
+}
+
+// Shows upcoming dates only (past dates are hidden automatically), soonest first.
+// Dates are optional: with none, the card simply shows nothing in their place.
+function renderCourseDates(availableDates) {
+  const today = todayIso()
+  const upcoming = (availableDates ?? []).filter((d) => d >= today).sort()
+
+  if (upcoming.length === 0) return ''
+
+  const shown = upcoming.slice(0, MAX_DATES_SHOWN)
+  const extra = upcoming.length - shown.length
+  const chips = shown.map((d) => `<span class="chip chip-available">${formatDate(d)}</span>`).join('')
+  const more = extra > 0 ? `<span class="chip chip-none">+${extra} more</span>` : ''
+
+  return `<div class="course-dates">
+    <span class="course-dates-label">Upcoming dates</span>
+    <div class="date-chips">${chips}${more}</div>
+  </div>`
+}
+
 function renderCourseCard(course, trainingEmail) {
-  const dates = course.availableDates ?? []
-  const dateCount = dates.length
-  const dateChipClass = dateCount > 0 ? 'chip-available' : 'chip-none'
-  const dateLabel = dateCount === 1
-    ? '1 date available'
-    : dateCount > 1 ? `${dateCount} dates available` : 'No upcoming dates'
+  const datesHtml = renderCourseDates(course.availableDates)
 
   const hasGroupPrice = course.groupPrice && course.groupSize
 
@@ -32,7 +55,7 @@ function renderCourseCard(course, trainingEmail) {
         <p class="course-description">${course.description ?? ''}</p>
         <div class="course-footer">
           ${pricingHtml}
-          <span class="chip ${dateChipClass}">${dateLabel}</span>
+          ${datesHtml}
         </div>
         <a href="mailto:${trainingEmail}?subject=${enquirySubject}" class="btn btn-outline">Enquire</a>
       </div>
