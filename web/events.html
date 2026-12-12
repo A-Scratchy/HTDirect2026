@@ -14,9 +14,9 @@
 
   <div class="contact-bar">
     <div class="container contact-bar-inner">
-      <a href="tel:01422646066">01422 64 60 66</a>
+      <a href="tel:01422646066" data-text="site.phone1" data-href="site.phone1" data-href-template="tel:{tel}">01422 64 60 66</a>
       <span class="contact-bar-sep"></span>
-      <a href="mailto:support@htdirect.co.uk">support@htdirect.co.uk</a>
+      <a href="mailto:support@htdirect.co.uk" data-text="site.emailSupport" data-href="site.emailSupport" data-href-template="mailto:{}">support@htdirect.co.uk</a>
     </div>
   </div>
 
@@ -32,14 +32,14 @@
         <a href="index.html#about">About</a>
         <a href="index.html#contact">Contact</a>
       </nav>
-      <a href="tel:01422646066" class="header-phone">01422 64 60 66</a>
+      <a href="tel:01422646066" class="header-phone" data-text="site.phone1" data-href="site.phone1" data-href-template="tel:{tel}">01422 64 60 66</a>
     </div>
   </header>
 
   <section class="page-hero">
     <div class="container">
-      <h1>Upcoming Events</h1>
-      <p>Events we have coming up. Need cover for your event? <a href="index.html#contact">Get in touch.</a></p>
+      <h1 data-text="events.pageHeading">Upcoming Events</h1>
+      <p><span data-text="events.pageIntro">Events we have coming up. Need cover for your event?</span> <a href="index.html#contact">Get in touch.</a></p>
     </div>
   </section>
 
@@ -55,7 +55,7 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <img src="img/HTLogo_FINAL.svg" alt="HT Direct" class="footer-logo">
-        <p>Making events safe across Yorkshire.</p>
+        <p data-text="site.footerTagline">Making events safe across Yorkshire.</p>
         <p class="footer-founder">Founded by Neil Scratcherd</p>
       </div>
       <div class="footer-col">
@@ -70,9 +70,9 @@
       <div class="footer-col">
         <h4>Get in touch</h4>
         <ul class="footer-contact">
-          <li><a href="tel:01422646066">01422 64 60 66</a></li>
-          <li><a href="mailto:support@htdirect.co.uk">support@htdirect.co.uk</a></li>
-          <li class="footer-address">28 Clay House Ln, Greetland, Halifax HX4 8AW</li>
+          <li><a href="tel:01422646066" data-text="site.phone1" data-href="site.phone1" data-href-template="tel:{tel}">01422 64 60 66</a></li>
+          <li><a href="mailto:support@htdirect.co.uk" data-text="site.emailSupport" data-href="site.emailSupport" data-href-template="mailto:{}">support@htdirect.co.uk</a></li>
+          <li class="footer-address" data-text="site.address" data-format="inline">28 Clay House Ln, Greetland, Halifax HX4 8AW</li>
         </ul>
       </div>
       <div class="footer-col">
@@ -88,14 +88,15 @@
       <div class="container footer-bottom-inner">
         <p>&copy; 2026 HT Direct Event Services Ltd. All rights reserved.</p>
         <div class="footer-social">
-          <a href="#" aria-label="Facebook">Facebook</a>
-          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="Facebook" data-href="site.facebookUrl" data-hide-if-empty>Facebook</a>
+          <a href="#" aria-label="Instagram" data-href="site.instagramUrl" data-hide-if-empty>Instagram</a>
         </div>
       </div>
     </div>
   </footer>
 
   <script src="js/sanity.js"></script>
+  <script src="js/settings.js"></script>
   <script src="js/events.js"></script>
 </body>
 </html>

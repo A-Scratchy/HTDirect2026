@@ -1,4 +1,4 @@
-// Depends on sanity.js (sanityFetch, formatDate)
+// Depends on sanity.js (sanityFetch, formatDate). Site-wide settings are applied by settings.js.
 
 function renderTestimonial(t) {
   return `
@@ -33,17 +33,6 @@ async function loadTestimonials() {
   } catch (err) {
     console.error('Failed to load testimonials:', err)
     grid.closest('section').style.display = 'none'
-  }
-}
-
-async function applySettings() {
-  try {
-    const settings = await sanityFetch(`*[_id == "siteSettings"][0]{ showEventsPage }`)
-    const showEvents = settings?.showEventsPage !== false
-    const navLink = document.getElementById('nav-events')
-    if (navLink) navLink.style.display = showEvents ? '' : 'none'
-  } catch (err) {
-    // Non-fatal — nav link stays hidden if settings can't load
   }
 }
 
@@ -106,7 +95,6 @@ function initContactForm() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  applySettings()
   loadTestimonials()
   initContactForm()
 })

@@ -1,6 +1,6 @@
-// Depends on sanity.js (sanityFetch, formatDate)
+// Depends on sanity.js (sanityFetch, formatDate) and settings.js (getSiteContent)
 
-function renderCourseCard(course) {
+function renderCourseCard(course, trainingEmail) {
   const dates = course.availableDates ?? []
   const dateCount = dates.length
   const dateChipClass = dateCount > 0 ? 'chip-available' : 'chip-none'
@@ -34,7 +34,7 @@ function renderCourseCard(course) {
           ${pricingHtml}
           <span class="chip ${dateChipClass}">${dateLabel}</span>
         </div>
-        <a href="mailto:training@htdirect.co.uk?subject=${enquirySubject}" class="btn btn-outline">Enquire</a>
+        <a href="mailto:${trainingEmail}?subject=${enquirySubject}" class="btn btn-outline">Enquire</a>
       </div>
     </div>
   `
@@ -44,6 +44,14 @@ async function loadCourses() {
   const grid = document.getElementById('course-grid')
   if (!grid) return
 
+  let trainingEmail = 'training@htdirect.co.uk'
+  try {
+    const content = await getSiteContent()
+    trainingEmail = content?.site?.emailTraining || trainingEmail
+  } catch (err) {
+    // Keep the default email if settings can't load
+  }
+
   const query = `*[_type == "course" && status != "hidden"] | order(_createdAt asc) {
     _id, title, duration, accreditation, description,
     pricePerPerson, groupPrice, groupSize, availableDates
@@ -52,13 +60,13 @@ async function loadCourses() {
   try {
     const courses = await sanityFetch(query)
     if (!courses || courses.length === 0) {
-      grid.innerHTML = `<p class="empty-state">Courses coming soon. <a href="mailto:training@htdirect.co.uk">Get in touch</a> to find out what's available.</p>`
+      grid.innerHTML = `<p class="empty-state">Courses coming soon. <a href="mailto:${trainingEmail}">Get in touch</a> to find out what's available.</p>`
       return
     }
-    grid.innerHTML = courses.map(renderCourseCard).join('')
+    grid.innerHTML = courses.map((course) => renderCourseCard(course, trainingEmail)).join('')
   } catch (err) {
     console.error('Failed to load courses:', err)
-    grid.innerHTML = `<p class="empty-state">Unable to load courses right now. Please <a href="mailto:training@htdirect.co.uk">contact us directly</a>.</p>`
+    grid.innerHTML = `<p class="empty-state">Unable to load courses right now. Please <a href="mailto:${trainingEmail}">contact us directly</a>.</p>`
   }
 }
 
