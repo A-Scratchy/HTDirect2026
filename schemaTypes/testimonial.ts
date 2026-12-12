@@ -1,5 +1,5 @@
 import {defineType, defineField} from 'sanity'
-import {StarIcon} from '@sanity/icons'
+import {StarIcon} from '@sanity/icons/Star'
 
 export const testimonial = defineType({
   name: 'testimonial',
